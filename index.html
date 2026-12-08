@@ -31,7 +31,7 @@
   <script src="settings-init.js?v=dc174dd3ac"></script>
   <!-- wspólna belka i stopka wszystkich stron Pizu (źródło: shell/, kopiuje scripts/sync-shell.mjs) -->
   <link rel="stylesheet" href="pizu-shell.css?v=c054189e08">
-  <link rel="stylesheet" href="start.css?v=85e045e8c1">
+  <link rel="stylesheet" href="start.css?v=db171f08ba">
   <script src="pizu-shell.js?v=418eee34c8" defer></script>
   <script src="start.js?v=1de28d540a" defer></script>
 </head>
@@ -51,19 +51,27 @@
   <main>
     <section class="hero">
       <div class="hero-text">
-        <p class="eyebrow">Darmowe, w&nbsp;Twojej przeglądarce</p>
-        <h1>Narzędzia, które <em>nie wysyłają</em> Twoich plików</h1>
+        <h1>Narzędzia, które nie wysyłają Twoich plików</h1>
         <p class="lead">
           Dźwięk, zdjęcia i&nbsp;PDF-y obrabiasz w&nbsp;przeglądarce — na swoim komputerze albo telefonie.
           Bez konta, bez instalacji, bez opłat. Pliki nie są wysyłane na serwer.
         </p>
-        <a class="button" href="#narzedzia">Wybierz narzędzie <span aria-hidden="true">↓</span></a>
+        <a class="button" href="#narzedzia">Wybierz narzędzie</a>
       </div>
 
       <div class="hero-art" aria-hidden="true">
         <svg class="mascot" viewBox="0 0 400 400">
+          <!-- Ptak Pizu w gnieździe z plikami trzech narzędzi (źródło szkicu:
+               Projekty/.claude/pytania-robocze/pizu-glowna/gniazdo-czerwone-min-gen.mjs). -->
           <circle cx="200" cy="205" r="160" class="c-brand" />
-          <circle cx="200" cy="205" r="160" class="ring" />
+          <ellipse cx="200" cy="292" rx="140" ry="22" class="nest-inside" />
+          <!-- plakietka audio z tyłu gniazda, za ptakiem -->
+          <g transform="translate(40 222) rotate(-12)">
+            <g class="badge">
+              <rect width="78" height="62" rx="12" class="c-card" />
+              <path d="M16 31 v0 M25 22 v18 M34 14 v34 M43 24 v14 M52 18 v26 M61 28 v6" class="c-wave" />
+            </g>
+          </g>
           <g class="bird" transform="translate(62 80) scale(1.45)">
             <ellipse cx="95" cy="105" rx="55" ry="50" class="c-white" />
             <circle cx="105" cy="60" r="45" class="c-white" />
@@ -74,29 +82,30 @@
             </g>
             <path d="M20 140 C36 92 88 74 128 90 C138 102 134 118 120 130 C88 148 44 150 20 140 Z" class="c-wing" />
           </g>
-
-          <!-- plakietki trzech narzędzi; animowana jest wewnętrzna grupa, bo CSS transform nadpisałby atrybut -->
-          <g transform="translate(286 62)">
-            <g class="badge badge-1">
-              <rect width="78" height="62" rx="12" class="c-card" />
-              <path d="M16 31 v0 M25 22 v18 M34 14 v34 M43 24 v14 M52 18 v26 M61 28 v6" class="c-wave" />
-            </g>
-          </g>
-          <g transform="translate(300 268)">
-            <g class="badge badge-2">
+          <!-- plakietki zdjęcia i PDF przed ptakiem; dół chowa się za brzegiem gniazda -->
+          <g transform="translate(272 236) rotate(9)">
+            <g class="badge">
               <rect width="78" height="62" rx="12" class="c-card" />
               <path d="M14 50 L33 26 L46 40 L54 31 L66 50 Z" class="c-brand" />
               <circle cx="56" cy="18" r="6" class="c-wing" />
             </g>
           </g>
-          <g transform="translate(22 270)">
-            <g class="badge badge-3">
+          <g transform="translate(82 250) rotate(-6)">
+            <g class="badge">
               <rect width="62" height="74" rx="12" class="c-card" />
               <path d="M17 12 h20 l10 10 v40 h-30 Z" class="c-brand" />
               <path d="M37 12 v10 h10 Z" class="c-wing" />
               <path d="M23 36 h18 M23 44 h18 M23 52 h12" class="c-lines" />
             </g>
           </g>
+          <!-- przód gniazda: czasza, dwa pasma, brzeg -->
+          <clipPath id="nest-bowl"><path d="M54 292 A146 26 0 0 0 346 292 C342 338 288 372 200 374 C112 372 58 338 54 292 Z" /></clipPath>
+          <path d="M54 292 A146 26 0 0 0 346 292 C342 338 288 372 200 374 C112 372 58 338 54 292 Z" class="nest-bowl" />
+          <g clip-path="url(#nest-bowl)">
+            <path d="M30 316 A170 30 0 0 0 370 316" class="nest-band"/>
+            <path d="M30 342 A170 30 0 0 0 370 342" class="nest-band nest-band-light"/>
+          </g>
+          <path d="M54 292 A146 26 0 0 0 346 292" class="nest-rim" />
         </svg>
       </div>
     </section>
@@ -107,90 +116,47 @@
         <p>Każde działa od razu w&nbsp;przeglądarce, bez zakładania konta.</p>
       </div>
 
-      <!-- Cała karta prowadzi do narzędzia (rozciągnięty link .tool-link), a tagi to osobne linki do podstron —
-           linków nie można zagnieżdżać, więc karta to <div>, nie <a>. -->
-      <ul class="tool-list">
-        <li>
-          <div class="tool tool-pdf">
-            <span class="tool-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M6 2.8h8.2L19 7.6v13.6H6z" /><path d="M14 2.8v5h5" /><path d="M9 13h7M9 16.5h7M9 9.5h3" /></svg>
-            </span>
-            <a class="tool-name tool-link" href="https://pizu.pl/pdf/">Pizu<span class="tool-name-product">PDF</span></a>
-            <span class="tool-desc">Scalaj, dziel, kompresuj, podpisuj i&nbsp;konwertuj pliki PDF — także do Worda, z&nbsp;rozpoznawaniem tekstu. Trwale zamazuj w&nbsp;nich nazwiska, PESEL czy kwoty.</span>
-            <span class="tool-tags">
-              <a href="https://pizu.pl/pdf/scal-pdf/">Scal PDF</a>
-              <a href="https://pizu.pl/pdf/podziel-pdf/">Podziel</a>
-              <a href="https://pizu.pl/pdf/kompresuj-pdf/">Kompresja</a>
-              <a href="https://pizu.pl/pdf/pdf-na-word/">PDF ↔ Word</a>
-              <a href="https://pizu.pl/pdf/ocr-pdf/">OCR</a>
-              <a href="https://pizu.pl/pdf/zamaz-dane-w-pdf/">Zamazywanie danych</a>
-            </span>
-            <span class="tool-foot" aria-hidden="true">
-              <span class="tool-go">Otwórz narzędzia PDF <span>→</span></span>
-              <span class="tool-url">pizu.pl/pdf/</span>
-            </span>
+      <ul class="tool-list" role="list">
+        <li class="tool tool-pdf">
+          <h3 class="tool-name"><a href="https://pizu.pl/pdf/">Pizu<span class="tool-name-product">PDF</span></a></h3>
+          <div class="tool-content">
+            <p class="tool-desc">Scalaj, dziel, kompresuj, podpisuj i&nbsp;konwertuj pliki PDF — także do Worda, z&nbsp;rozpoznawaniem tekstu i&nbsp;trwałym zamazywaniem danych.</p>
+            <ul class="tool-links" role="list">
+              <li><a href="https://pizu.pl/pdf/scal-pdf/">Scal PDF</a></li>
+              <li><a href="https://pizu.pl/pdf/podziel-pdf/">Podziel PDF</a></li>
+              <li><a href="https://pizu.pl/pdf/kompresuj-pdf/">Kompresuj PDF</a></li>
+              <li><a href="https://pizu.pl/pdf/pdf-na-word/">PDF na Word</a></li>
+              <li><a href="https://pizu.pl/pdf/ocr-pdf/">OCR</a></li>
+              <li><a href="https://pizu.pl/pdf/zamaz-dane-w-pdf/">Zamaż dane</a></li>
+              <li><a href="https://pizu.pl/pdf/faktura-xml-na-pdf/">Faktura XML na PDF</a></li>
+              <li><a href="https://pizu.pl/pdf/">Wszystkie narzędzia PDF</a></li>
+            </ul>
           </div>
         </li>
-        <li>
-          <div class="tool tool-grafika">
-            <span class="tool-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2.5" /><path d="M3 17l5-5 4 4 3-3 6 6" /><circle cx="16" cy="9" r="1.6" /></svg>
-            </span>
-            <a class="tool-name tool-link" href="https://pizu.pl/grafika/">Pizu<span class="tool-name-product">Grafika</span></a>
-            <span class="tool-desc">Konwertuj zdjęcia (także HEIC z&nbsp;iPhone’a), zmniejszaj, kadruj, zasłaniaj prywatne fragmenty, dodawaj znak wodny i&nbsp;twórz kody QR — także do przelewu.</span>
-            <span class="tool-tags">
-              <a href="https://pizu.pl/grafika/konwertuj-zdjecia/">JPG · PNG · WebP · HEIC</a>
-              <a href="https://pizu.pl/grafika/konwertuj-zdjecia/">Kompresja</a>
-              <a href="https://pizu.pl/grafika/kadruj-zdjecie/">Kadrowanie</a>
-              <a href="https://pizu.pl/grafika/zaslon-i-znak-wodny/">Zasłanianie</a>
-              <a href="https://pizu.pl/grafika/kod-qr/">Kody QR</a>
-            </span>
-            <span class="tool-foot" aria-hidden="true">
-              <span class="tool-go">Otwórz narzędzia do zdjęć i grafiki <span>→</span></span>
-              <span class="tool-url">pizu.pl/grafika/</span>
-            </span>
+        <li class="tool tool-grafika">
+          <h3 class="tool-name"><a href="https://pizu.pl/grafika/">Pizu<span class="tool-name-product">Grafika</span></a></h3>
+          <div class="tool-content">
+            <p class="tool-desc">Konwertuj zdjęcia (także HEIC z&nbsp;iPhone’a), zmniejszaj, kadruj, zasłaniaj prywatne fragmenty, dodawaj znak wodny i&nbsp;twórz kody QR — także do przelewu.</p>
+            <ul class="tool-links" role="list">
+              <li><a href="https://pizu.pl/grafika/konwertuj-zdjecia/">Konwertuj zdjęcia (też HEIC)</a></li>
+              <li><a href="https://pizu.pl/grafika/kadruj-zdjecie/">Kadruj</a></li>
+              <li><a href="https://pizu.pl/grafika/zaslon-i-znak-wodny/">Zasłoń i znak wodny</a></li>
+              <li><a href="https://pizu.pl/grafika/kod-qr/">Kod QR</a></li>
+              <li><a href="https://pizu.pl/grafika/">Wszystkie narzędzia do zdjęć</a></li>
+            </ul>
           </div>
         </li>
-        <li>
-          <div class="tool tool-audio">
-            <span class="tool-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M3 12h1M7 8v8M11 4v16M15 7v10M19 10v4M22 12h-1" /></svg>
-            </span>
-            <a class="tool-name tool-link" href="https://pizu.pl/audio/">Pizu<span class="tool-name-product">Audio</span></a>
-            <span class="tool-desc">Oddziel wokal od muzyki, zrób podkład do karaoke, wytnij fragment i&nbsp;zapisz go jako MP3.</span>
-            <span class="tool-tags">
-              <a href="https://pizu.pl/audio/oddziel-wokal/">Wokal i&nbsp;podkład</a>
-              <a href="https://pizu.pl/audio/oddziel-wokal/">Tempo i&nbsp;tonacja</a>
-              <a href="https://pizu.pl/audio/przytnij-mp3/">Przycinanie MP3</a>
-              <a href="https://pizu.pl/audio/przytnij-mp3/">MP3 · WAV</a>
-              <a class="tool-demo" href="https://pizu.pl/audio/oddziel-wokal/?demo">Posłuchaj demo ▶</a>
-            </span>
-            <span class="tool-foot" aria-hidden="true">
-              <span class="tool-go">Otwórz narzędzia audio <span>→</span></span>
-              <span class="tool-url">pizu.pl/audio/</span>
-            </span>
+        <li class="tool tool-audio">
+          <h3 class="tool-name"><a href="https://pizu.pl/audio/">Pizu<span class="tool-name-product">Audio</span></a></h3>
+          <div class="tool-content">
+            <p class="tool-desc">Oddziel wokal od muzyki, zrób podkład do karaoke, wytnij fragment i&nbsp;zapisz go jako MP3.</p>
+            <ul class="tool-links" role="list">
+              <li><a href="https://pizu.pl/audio/oddziel-wokal/">Oddziel wokal</a></li>
+              <li><a href="https://pizu.pl/audio/przytnij-mp3/">Przytnij MP3</a></li>
+              <li><a href="https://pizu.pl/audio/">Wszystkie narzędzia audio</a></li>
+            </ul>
+            <a class="tool-demo" href="https://pizu.pl/audio/oddziel-wokal/?demo">Posłuchaj demo</a>
           </div>
-        </li>
-      </ul>
-    </section>
-
-    <section class="why" aria-labelledby="why-tytul">
-      <h2 id="why-tytul" class="visually-hidden">Dlaczego te narzędzia</h2>
-      <ul class="why-list">
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4.5" y="10.5" width="15" height="10" rx="2.5" /><path d="M8 10.5V7.5a4 4 0 0 1 8 0v3" /></svg>
-          <h3>Pliki zostają u&nbsp;Ciebie</h3>
-          <p>Faktury, umowy, skany dowodu czy zdjęcia z&nbsp;telefonu obrabia Twoja przeglądarka — nie trafiają na żaden serwer. <button class="link-button" type="button" data-about="privacy" aria-haspopup="dialog">Jak to działa</button> · <a href="#sprawdz">Sprawdź sam</a></p>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4.5" width="18" height="15" rx="2.5" /><path d="M3 9h18M6.5 6.8h.01M9 6.8h.01" /></svg>
-          <h3>Bez instalacji</h3>
-          <p>Otwierasz stronę i&nbsp;działasz. Na komputerze i&nbsp;na telefonie, w&nbsp;każdej nowoczesnej przeglądarce.</p>
-        </li>
-        <li>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2z" /></svg>
-          <h3>Bez konta i&nbsp;opłat</h3>
-          <p>Żadnej rejestracji ani logowania. Wchodzisz, robisz swoje, wychodzisz.</p>
         </li>
       </ul>
     </section>
@@ -199,18 +165,11 @@
          Wyjątki muszą się zgadzać z zakładką „Prywatność” w oknie „O Pizu”: model AI z Hugging Face w PizuAudio
          i raporty Sentry tylko przy błędzie na pizu.pl oraz w PizuPDF, PizuAudio i PizuGrafika. Gdy narzędzie zacznie łączyć się z czymś nowym, popraw też tę sekcję. -->
     <section id="sprawdz" class="check" aria-labelledby="sprawdz-tytul">
-      <div class="check-head">
-        <svg class="check-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" /><path d="M15.4 15.4L20.5 20.5" /></svg>
-        <div>
-          <h2 id="sprawdz-tytul">Sprawdź sam, że pliki nie wychodzą</h2>
-          <p>Nie musisz wierzyć nam na słowo. Na komputerze, w&nbsp;Chrome, Edge albo Firefoksie, zajmie to minutę.</p>
-        </div>
-      </div>
-      <!-- Domyślnie zwinięte: widać nagłówek i strzałkę. <details> działa bez JavaScriptu, Chrome sam je rozwija przy
-           szukaniu na stronie, a nagłówek zostaje nagłówkiem (poza <summary>). Zwiniętą kartę rozwija kliknięcie
-           w dowolnym miejscu (start.css), link „Sprawdź sam” i adres #sprawdz (start.js). -->
+      <h2 id="sprawdz-tytul">Plik zostaje w gnieździe</h2>
+      <p>Nie musisz wierzyć nam na słowo — możesz to sprawdzić na dwa sposoby.</p>
+      <p>Po otwarciu narzędzia wyłącz internet (włącz tryb samolotowy) i&nbsp;obrób plik — działa dalej, bo wszystko dzieje się w&nbsp;przeglądarce. Funkcje wymagające dodatkowych modułów trzeba najpierw uruchomić z&nbsp;internetem.</p>
       <details class="check-more" id="sprawdz-kroki">
-        <summary><span class="visually-hidden">Kroki: jak to sprawdzić</span><svg class="check-chevron" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 7.5l7 4 7-4M5 12.5l7 4 7-4" /></svg></summary>
+        <summary>Zajrzyj w kartę Sieć — kroki sprawdzenia</summary>
         <div class="check-body">
           <!-- Bez filtra po metodzie: lista od otwarcia panelu jest krótka, a filtr method:POST ukryłby PUT czy WebSocket.
                role="list", bo Safari z VoiceOver nie traktuje listy z list-style: none jak listy (wyjątek w scripts/w3c.mjs). -->
@@ -229,6 +188,7 @@
           </div>
         </div>
       </details>
+      <button class="link-button" type="button" data-about="privacy" aria-haspopup="dialog">Jak to działa</button>
     </section>
 
     <!-- BEGIN poradniki — sekcję wstawia scripts/poradniki.mjs z plików w poradniki/, nie edytuj jej tutaj -->
@@ -259,13 +219,13 @@
 
     <!-- Zwykły link do Suppi zamiast ich widżetu: widżet wczytywałby obrazek z suppi.pl przy każdej wizycie. -->
     <section id="wsparcie" class="support" aria-labelledby="wsparcie-tytul">
-      <svg class="support-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10 2v2M14 2v2M6 2v2" /><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1" /></svg>
       <div class="support-text">
         <h2 id="wsparcie-tytul">Wesprzyj Pizu</h2>
-        <p>Narzędzia Pizu są darmowe i&nbsp;bez reklam. Jeśli Ci pomogły, możesz postawić kawę — wsparcie pomaga opłacić hosting strony i&nbsp;rozwijać kolejne narzędzia.</p>
+        <p>Jeśli darmowe narzędzia Pizu Ci pomogły, możesz wesprzeć utrzymanie strony i&nbsp;rozwój kolejnych narzędzi.</p>
       </div>
       <a class="button support-button" href="https://suppi.pl/pizu" target="_blank" rel="noopener">Postaw kawę na Suppi<span class="visually-hidden"> (otwiera się w nowej karcie)</span></a>
     </section>
+    <p class="name-note">Pizu — po maltańsku »ptaszek«.</p>
   </main>
 
   <pizu-footer>
@@ -323,10 +283,9 @@
       <div class="tab-panel" role="tabpanel" id="panel-licenses" aria-labelledby="tab-licenses" tabindex="0" hidden>
         <p>Strona pizu.pl to własny kod (HTML, CSS i&nbsp;JavaScript) — bez bibliotek, czcionek ani skryptów z&nbsp;innych serwerów. Każde narzędzie ma własną listę licencji w&nbsp;oknie „O&nbsp;aplikacji”, w&nbsp;zakładce „Licencje”.</p>
         <details class="license">
-          <summary>Ikona kubka (sekcja „Wesprzyj Pizu”) — Lucide, licencja ISC</summary>
-          <p>Copyright (c) for portions of Lucide are held by Cole Bemis 2013-2022 as part of Feather (MIT). All other copyright (c) for Lucide are held by Lucide Contributors 2022.</p>
-          <p>Permission to use, copy, modify, and/or distribute this software for any purpose with or without fee is hereby granted, provided that the above copyright notice and this permission notice appear in all copies.</p>
-          <p>THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.</p>
+          <summary>Krój Atkinson Hyperlegible Next — SIL Open Font License 1.1</summary>
+          <p>Copyright 2020-2024 The Atkinson Hyperlegible Next Project Authors (https://github.com/googlefonts/atkinson-hyperlegible-next)</p>
+          <p><a href="https://pizu.pl/fonts/OFL.txt">Pełna licencja kroju Atkinson Hyperlegible Next</a></p>
         </details>
       </div>
 
