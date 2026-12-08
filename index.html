@@ -32,7 +32,7 @@
   <!-- wspólna belka i stopka wszystkich stron Pizu (źródło: shell/, kopiuje scripts/sync-shell.mjs) -->
   <link rel="stylesheet" href="pizu-shell.css?v=c054189e08">
   <link rel="stylesheet" href="start.css?v=85e045e8c1">
-  <script src="pizu-shell.js?v=b1a6492cc6" defer></script>
+  <script src="pizu-shell.js?v=418eee34c8" defer></script>
   <script src="start.js?v=1de28d540a" defer></script>
 </head>
 <body>
@@ -42,9 +42,9 @@
     <!-- bez JavaScriptu zostają zwykłe linki; skrypt zamienia je na pełną belkę z menu -->
     <nav class="pz-bar" aria-label="Narzędzia Pizu">
       <a class="pz-logo" href="https://pizu.pl/"><span class="pz-logo-name">Pizu</span></a>
-      <a href="https://pizu.pl/audio/">PizuAudio</a>
-      <a href="https://pizu.pl/grafika/">PizuGrafika</a>
       <a href="https://pizu.pl/pdf/">PizuPDF</a>
+      <a href="https://pizu.pl/grafika/">PizuGrafika</a>
+      <a href="https://pizu.pl/audio/">PizuAudio</a>
     </nav>
   </pizu-header>
 
@@ -111,22 +111,23 @@
            linków nie można zagnieżdżać, więc karta to <div>, nie <a>. -->
       <ul class="tool-list">
         <li>
-          <div class="tool tool-audio">
+          <div class="tool tool-pdf">
             <span class="tool-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M3 12h1M7 8v8M11 4v16M15 7v10M19 10v4M22 12h-1" /></svg>
+              <svg viewBox="0 0 24 24"><path d="M6 2.8h8.2L19 7.6v13.6H6z" /><path d="M14 2.8v5h5" /><path d="M9 13h7M9 16.5h7M9 9.5h3" /></svg>
             </span>
-            <a class="tool-name tool-link" href="https://pizu.pl/audio/">Pizu<span class="tool-name-product">Audio</span></a>
-            <span class="tool-desc">Oddziel wokal od muzyki, zrób podkład do karaoke, wytnij fragment i&nbsp;zapisz go jako MP3.</span>
+            <a class="tool-name tool-link" href="https://pizu.pl/pdf/">Pizu<span class="tool-name-product">PDF</span></a>
+            <span class="tool-desc">Scalaj, dziel, kompresuj, podpisuj i&nbsp;konwertuj pliki PDF — także do Worda, z&nbsp;rozpoznawaniem tekstu. Trwale zamazuj w&nbsp;nich nazwiska, PESEL czy kwoty.</span>
             <span class="tool-tags">
-              <a href="https://pizu.pl/audio/oddziel-wokal/">Wokal i&nbsp;podkład</a>
-              <a href="https://pizu.pl/audio/oddziel-wokal/">Tempo i&nbsp;tonacja</a>
-              <a href="https://pizu.pl/audio/przytnij-mp3/">Przycinanie MP3</a>
-              <a href="https://pizu.pl/audio/przytnij-mp3/">MP3 · WAV</a>
-              <a class="tool-demo" href="https://pizu.pl/audio/oddziel-wokal/?demo">Posłuchaj demo ▶</a>
+              <a href="https://pizu.pl/pdf/scal-pdf/">Scal PDF</a>
+              <a href="https://pizu.pl/pdf/podziel-pdf/">Podziel</a>
+              <a href="https://pizu.pl/pdf/kompresuj-pdf/">Kompresja</a>
+              <a href="https://pizu.pl/pdf/pdf-na-word/">PDF ↔ Word</a>
+              <a href="https://pizu.pl/pdf/ocr-pdf/">OCR</a>
+              <a href="https://pizu.pl/pdf/zamaz-dane-w-pdf/">Zamazywanie danych</a>
             </span>
             <span class="tool-foot" aria-hidden="true">
-              <span class="tool-go">Otwórz narzędzia audio <span>→</span></span>
-              <span class="tool-url">pizu.pl/audio/</span>
+              <span class="tool-go">Otwórz narzędzia PDF <span>→</span></span>
+              <span class="tool-url">pizu.pl/pdf/</span>
             </span>
           </div>
         </li>
@@ -151,23 +152,22 @@
           </div>
         </li>
         <li>
-          <div class="tool tool-pdf">
+          <div class="tool tool-audio">
             <span class="tool-icon" aria-hidden="true">
-              <svg viewBox="0 0 24 24"><path d="M6 2.8h8.2L19 7.6v13.6H6z" /><path d="M14 2.8v5h5" /><path d="M9 13h7M9 16.5h7M9 9.5h3" /></svg>
+              <svg viewBox="0 0 24 24"><path d="M3 12h1M7 8v8M11 4v16M15 7v10M19 10v4M22 12h-1" /></svg>
             </span>
-            <a class="tool-name tool-link" href="https://pizu.pl/pdf/">Pizu<span class="tool-name-product">PDF</span></a>
-            <span class="tool-desc">Scalaj, dziel, kompresuj, podpisuj i&nbsp;konwertuj pliki PDF — także do Worda, z&nbsp;rozpoznawaniem tekstu. Trwale zamazuj w&nbsp;nich nazwiska, PESEL czy kwoty.</span>
+            <a class="tool-name tool-link" href="https://pizu.pl/audio/">Pizu<span class="tool-name-product">Audio</span></a>
+            <span class="tool-desc">Oddziel wokal od muzyki, zrób podkład do karaoke, wytnij fragment i&nbsp;zapisz go jako MP3.</span>
             <span class="tool-tags">
-              <a href="https://pizu.pl/pdf/scal-pdf/">Scal PDF</a>
-              <a href="https://pizu.pl/pdf/podziel-pdf/">Podziel</a>
-              <a href="https://pizu.pl/pdf/kompresuj-pdf/">Kompresja</a>
-              <a href="https://pizu.pl/pdf/pdf-na-word/">PDF ↔ Word</a>
-              <a href="https://pizu.pl/pdf/ocr-pdf/">OCR</a>
-              <a href="https://pizu.pl/pdf/zamaz-dane-w-pdf/">Zamazywanie danych</a>
+              <a href="https://pizu.pl/audio/oddziel-wokal/">Wokal i&nbsp;podkład</a>
+              <a href="https://pizu.pl/audio/oddziel-wokal/">Tempo i&nbsp;tonacja</a>
+              <a href="https://pizu.pl/audio/przytnij-mp3/">Przycinanie MP3</a>
+              <a href="https://pizu.pl/audio/przytnij-mp3/">MP3 · WAV</a>
+              <a class="tool-demo" href="https://pizu.pl/audio/oddziel-wokal/?demo">Posłuchaj demo ▶</a>
             </span>
             <span class="tool-foot" aria-hidden="true">
-              <span class="tool-go">Otwórz narzędzia PDF <span>→</span></span>
-              <span class="tool-url">pizu.pl/pdf/</span>
+              <span class="tool-go">Otwórz narzędzia audio <span>→</span></span>
+              <span class="tool-url">pizu.pl/audio/</span>
             </span>
           </div>
         </li>
@@ -269,7 +269,7 @@
   </main>
 
   <pizu-footer>
-    <p class="pz-foot">© 2026 Pizu · <a href="https://pizu.pl/audio/">PizuAudio</a> · <a href="https://pizu.pl/grafika/">PizuGrafika</a> · <a href="https://pizu.pl/pdf/">PizuPDF</a> · <a href="mailto:kontakt@pizu.pl">kontakt@pizu.pl</a></p>
+    <p class="pz-foot">© 2026 Pizu · <a href="https://pizu.pl/pdf/">PizuPDF</a> · <a href="https://pizu.pl/grafika/">PizuGrafika</a> · <a href="https://pizu.pl/audio/">PizuAudio</a> · <a href="mailto:kontakt@pizu.pl">kontakt@pizu.pl</a></p>
   </pizu-footer>
 
   <!-- Okno „O Pizu” — jak „O aplikacji” w narzędziach. Prywatność streszcza zakładki „Prywatność” narzędzi:

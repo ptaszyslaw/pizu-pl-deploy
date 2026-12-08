@@ -1,5 +1,5 @@
 /**
- * Pizu — wspólna belka i stopka wszystkich stron: pizu.pl, PizuAudio, PizuGrafika, PizuPDF.
+ * Pizu — wspólna belka i stopka wszystkich stron: pizu.pl, PizuPDF, PizuGrafika, PizuAudio.
  *
  * Jedno źródło: ten plik i pizu-shell.css w katalogu shell/ projektu pizu-pl.
  * scripts/sync-shell.mjs kopiuje je do każdej strony — tam ich nie edytuj.
@@ -27,28 +27,6 @@
   // Narzędzia w menu. Adresy (slug) to osobne strony narzędzi, np. https://pizu.pl/pdf/scal-pdf/.
   var GROUPS = [
     {
-      id: 'audio',
-      label: 'Audio',
-      about: 'Dźwięk i muzyka',
-      home: 'https://pizu.pl/audio/',
-      tools: [
-        { slug: 'oddziel-wokal', name: 'Oddziel wokal', desc: 'Wokal i podkład, tonacja, tempo, karaoke' },
-        { slug: 'przytnij-mp3', name: 'Przytnij i konwertuj', desc: 'Wytnij fragment, zapisz jako MP3 lub WAV' },
-      ],
-    },
-    {
-      id: 'grafika',
-      label: 'Grafika',
-      about: 'Zdjęcia i grafika',
-      home: 'https://pizu.pl/grafika/',
-      tools: [
-        { slug: 'konwertuj-zdjecia', name: 'Konwertuj i kompresuj', desc: 'JPG, PNG, WebP, AVIF, HEIC — mniejsze pliki' },
-        { slug: 'kadruj-zdjecie', name: 'Kadruj i zmień rozmiar', desc: 'Proporcje, gotowe rozmiary, zdjęcie do dowodu' },
-        { slug: 'zaslon-i-znak-wodny', name: 'Zasłoń i dodaj znak wodny', desc: 'Twarze, tablice rejestracyjne, dane osobowe' },
-        { slug: 'kod-qr', name: 'Utwórz kod QR', desc: 'Strona, Wi-Fi, kontakt, przelew — PNG lub SVG' },
-      ],
-    },
-    {
       id: 'pdf',
       label: 'PDF',
       about: 'Dokumenty PDF',
@@ -71,6 +49,28 @@
         { slug: 'wypelnij-formularz-pdf', name: 'Wypełnij formularz PDF', desc: 'Pola formularza, także po polsku' },
         { slug: 'znak-wodny-pdf', name: 'Znak wodny na PDF', desc: 'Napis na wszystkich lub wybranych stronach' },
         { slug: 'zamaz-dane-w-pdf', name: 'Zamaż dane', desc: 'Anonimizacja — trwale, bez możliwości odzyskania' },
+      ],
+    },
+    {
+      id: 'grafika',
+      label: 'Grafika',
+      about: 'Zdjęcia i grafika',
+      home: 'https://pizu.pl/grafika/',
+      tools: [
+        { slug: 'konwertuj-zdjecia', name: 'Konwertuj i kompresuj', desc: 'JPG, PNG, WebP, AVIF, HEIC — mniejsze pliki' },
+        { slug: 'kadruj-zdjecie', name: 'Kadruj i zmień rozmiar', desc: 'Proporcje, gotowe rozmiary, zdjęcie do dowodu' },
+        { slug: 'zaslon-i-znak-wodny', name: 'Zasłoń i dodaj znak wodny', desc: 'Twarze, tablice rejestracyjne, dane osobowe' },
+        { slug: 'kod-qr', name: 'Utwórz kod QR', desc: 'Strona, Wi-Fi, kontakt, przelew — PNG lub SVG' },
+      ],
+    },
+    {
+      id: 'audio',
+      label: 'Audio',
+      about: 'Dźwięk i muzyka',
+      home: 'https://pizu.pl/audio/',
+      tools: [
+        { slug: 'oddziel-wokal', name: 'Oddziel wokal', desc: 'Wokal i podkład, tonacja, tempo, karaoke' },
+        { slug: 'przytnij-mp3', name: 'Przytnij i konwertuj', desc: 'Wytnij fragment, zapisz jako MP3 lub WAV' },
       ],
     },
   ]
