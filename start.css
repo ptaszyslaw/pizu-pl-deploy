@@ -1,22 +1,3 @@
-/* atkinson-hyperlegible-next-latin-ext-wght-normal */
-@font-face {
-  font-family: 'Atkinson Hyperlegible Next';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 200 800;
-  src: url(fonts/atkinson-hyperlegible-next-latin-ext-wght-normal.woff2) format('woff2-variations');
-  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
-}
-
-/* atkinson-hyperlegible-next-latin-wght-normal */
-@font-face {
-  font-family: 'Atkinson Hyperlegible Next';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 200 800;
-  src: url(fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2) format('woff2-variations');
-  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
-}
 /* Pizu — strona startowa pizu.pl. Kolory jak w narzędziach (PizuPDF, PizuAudio, PizuGrafika). */
 
 /* Każdy kolor ma wersję jasną i ciemną (light-dark). O wyborze decyduje color-scheme:
@@ -174,15 +155,26 @@ main {
   padding-block: 24px 56px;
 }
 
+.eyebrow {
+  margin-bottom: 14px;
+  color: var(--brand-ink);
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
 
 .hero h1 {
-  line-height: 1.05;
-  font-size: clamp(2.4rem, 5.2vw, 4rem);
+  font-size: clamp(2.15rem, 5.2vw, 3.3rem);
   font-weight: 800;
-  letter-spacing: -0.02em;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
+.hero h1 em {
+  font-style: normal;
+  color: var(--brand-ink);
+}
 
 .lead {
   max-width: 34em;
@@ -247,22 +239,23 @@ main {
   stroke-linecap: round;
 }
 
-
-/* gniazdo tylko w barwach marki: ciemne wnętrze, czasza, jasne pasma i różowy brzeg (jak dziób) */
-.nest-inside { fill: #5c1024; }
-.nest-bowl { fill: #a8212f; }
-
-.nest-band,
-.nest-rim {
+.ring {
   fill: none;
+  stroke: var(--brand);
+  stroke-opacity: 0.35;
+  stroke-width: 2.5;
+  stroke-dasharray: 3 11;
   stroke-linecap: round;
+  transform: scale(1.11);
+  transform-box: fill-box;
+  transform-origin: center;
 }
 
-.nest-band { stroke: #e8616a; stroke-width: 10; }
-.nest-band-light { stroke: var(--brand-soft); }
-.nest-rim { stroke: var(--brand-soft); stroke-width: 12; }
+.badge {
+  filter: drop-shadow(0 6px 10px rgba(20, 24, 33, 0.18));
+}
 
-/* ── wiersze narzędzi ──────────────────────────────────── */
+/* ── karty narzędzi ────────────────────────────────────── */
 
 .section-head {
   margin-bottom: 28px;
@@ -279,21 +272,201 @@ main {
   color: var(--muted);
 }
 
-.tool-list, .tool-links { padding: 0; margin: 0; list-style: none; }
-.tool-list { display: grid; gap: 44px; }
-.tool { display: grid; grid-template-columns: minmax(0, 15rem) minmax(0, 1fr); gap: 12px 28px; padding-left: 20px; border-left: 3px solid var(--tool); }
-.tool-pdf { --tool: var(--pdf); }
-.tool-grafika { --tool: var(--grafika); }
-.tool-audio { --tool: var(--audio); }
-.tool-name { font-size: 2rem; font-weight: 800; letter-spacing: -0.015em; overflow-wrap: anywhere; }
-.tool-name-product { color: var(--tool); }
-.tool-desc { color: var(--muted); }
-.tool-links { display: flex; flex-wrap: wrap; gap: 8px 24px; margin-top: 14px; }
-.tool a { text-decoration: none; text-underline-offset: 3px; }
-.tool a:hover, .tool a:focus-visible { text-decoration: underline; }
-.tool-links a { display: inline-block; padding-block: 3px; }
-.tool-demo { display: inline-block; margin-top: 14px; padding: 8px 16px; border: 1px solid var(--tool); border-radius: 10px; color: var(--tool); font-weight: 600; }
+.tool-list,
+.why-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
 
+.tool-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+  gap: 20px;
+}
+
+.tool {
+  --tool: var(--brand-ink);
+  --tile: var(--chip);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  height: 100%;
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+  box-shadow: var(--shadow);
+  text-decoration: none;
+  transition: transform 0.18s, box-shadow 0.18s, border-color 0.18s;
+}
+
+.tool-audio { --tool: var(--audio); --tile: var(--audio-tile); }
+.tool-grafika { --tool: var(--grafika); --tile: var(--grafika-tile); }
+.tool-pdf { --tool: var(--pdf); --tile: var(--pdf-tile); }
+
+.tool:hover {
+  transform: translateY(-4px);
+  border-color: var(--tool);
+  box-shadow: var(--shadow-hover);
+}
+
+/* Rozciągnięty link: klik w dowolne miejsce karty otwiera narzędzie, obwódka fokusu obejmuje całą kartę. */
+.tool-link {
+  text-decoration: none;
+}
+
+.tool-link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+}
+
+.tool-link:focus-visible {
+  outline: none;
+}
+
+.tool:has(.tool-link:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.tool-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 14px;
+  background: var(--tile);
+  color: var(--tool);
+}
+
+.tool-icon svg {
+  width: 28px;
+  height: 28px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.9;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.tool-name {
+  margin-top: 4px;
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+/* Nazwa jak w logo narzędzi: „Pizu” w kolorze tekstu, nazwa narzędzia na czerwono (ZASADY-MARKI.md). */
+.tool-name-product {
+  color: var(--brand-ink);
+}
+
+.tool-desc {
+  color: var(--muted);
+}
+
+.tool-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 2px;
+}
+
+/* Tagi prowadzą do podstron narzędzi — leżą nad rozciągniętym linkiem karty. */
+.tool-tags a {
+  position: relative;
+  z-index: 1;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: var(--chip);
+  color: var(--ink);
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-decoration: none;
+  transition: background 0.18s, color 0.18s;
+}
+
+.tool-tags a:hover,
+.tool-tags .tool-demo {
+  background: var(--tile);
+  color: var(--tool);
+}
+
+.tool-tags .tool-demo:hover {
+  text-decoration: underline;
+}
+
+/* Zakończenie karty: co się stanie po kliknięciu, a pod spodem adres mniejszym tekstem. */
+.tool-foot {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin-top: auto;
+  padding-top: 8px;
+}
+
+.tool-go {
+  color: var(--tool);
+  font-weight: 700;
+}
+
+.tool-url {
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.tool-go span {
+  display: inline-block;
+  transition: transform 0.18s;
+}
+
+.tool:hover .tool-go span {
+  transform: translateX(4px);
+}
+
+/* ── dlaczego ──────────────────────────────────────────── */
+
+.why {
+  margin-block: 72px 56px;
+}
+
+.why-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 28px;
+  padding: 30px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+}
+
+.why-list svg {
+  width: 30px;
+  height: 30px;
+  margin-bottom: 10px;
+  fill: none;
+  stroke: var(--brand-ink);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.why-list h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+
+.why-list p {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.why-list a,
 .about a,
 .link-button {
   color: var(--brand-ink);
@@ -313,11 +486,94 @@ main {
 
 /* ── sprawdź sam ───────────────────────────────────────── */
 
-.check { margin-block: 64px 56px; }
-.check > p { margin-top: 16px; }
-.check-more { margin-block: 20px; }
-.check-more > summary { cursor: pointer; color: var(--brand-ink); font-weight: 600; }
-.check-more > summary:hover, .check-more > summary:focus-visible { text-decoration: underline; }
+.check {
+  position: relative;
+  margin-bottom: 56px;
+  padding: 30px 30px 14px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+}
+
+/* Domyślnie zwinięta: pod nagłówkiem podwójna strzałka (<summary>). Zwiniętą kartę rozwija kliknięcie w dowolnym
+   miejscu — summary rozciąga się na całą kartę; po rozwinięciu zwija ją już tylko strzałka. */
+.check-more > summary {
+  display: flex;
+  justify-content: center;
+  margin-top: 4px;
+  color: var(--muted);
+  list-style: none;
+  cursor: pointer;
+}
+
+.check-more > summary::-webkit-details-marker {
+  display: none;
+}
+
+.check-more:not([open]) > summary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 20px;
+}
+
+.check-more > summary:hover,
+.check:has(.check-more:not([open])):hover .check-more > summary {
+  color: var(--brand-ink);
+}
+
+.check-chevron {
+  width: 30px;
+  height: 30px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform 0.18s;
+}
+
+.check-more[open] .check-chevron {
+  transform: rotate(180deg);
+}
+
+/* fokus z klawiatury: obwódka całej zwiniętej karty, jak przy kartach narzędzi; po rozwinięciu — samej strzałki */
+.check-more:not([open]) > summary:focus-visible {
+  outline: none;
+}
+
+.check:has(.check-more:not([open]) > summary:focus-visible) {
+  outline: 3px solid var(--focus);
+  outline-offset: 3px;
+}
+
+.check-head {
+  display: flex;
+  align-items: flex-start;
+  gap: 18px;
+}
+
+.check-icon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  fill: none;
+  stroke: var(--brand-ink);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.check-head h2 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+.check-head p {
+  margin-top: 6px;
+  color: var(--muted);
+}
 
 /* kroki po lewej, wyjątki po prawej (na telefonie jedno pod drugim) */
 .check-body {
@@ -502,11 +758,58 @@ main {
 
 /* ── wsparcie ──────────────────────────────────────────── */
 
-.support { display: flex; flex-wrap: wrap; align-items: center; gap: 20px 32px; margin-bottom: 48px; padding-block: 24px; }
-.support-text { flex: 1 1 20rem; }
-.support-text p { margin-top: 12px; color: var(--muted); }
-.support-button { margin-top: 0; border: 1px solid var(--brand-ink); background: var(--surface); color: var(--brand-ink); box-shadow: none; }
-.support-button:hover { background: var(--surface); box-shadow: none; }
+.support {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 18px 28px;
+  margin-bottom: 56px;
+  padding: 26px 30px;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  background: var(--surface);
+}
+
+.support-icon {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  fill: none;
+  stroke: var(--brand-ink);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.support-text {
+  flex: 1 1 20rem;
+}
+
+.support-text h2 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.015em;
+}
+
+.support-text p {
+  margin-top: 6px;
+  max-width: 40em;
+  color: var(--muted);
+}
+
+/* Spokojniejszy niż czerwony przycisk na górze strony: obrys w kolorze marki. */
+.support-button {
+  margin-top: 0;
+  border: 2px solid var(--brand-ink);
+  background: var(--surface);
+  color: var(--brand-ink);
+  box-shadow: none;
+}
+
+.support-button:hover {
+  background: var(--pdf-tile);
+  box-shadow: none;
+}
 
 /* ── animacje ──────────────────────────────────────────── */
 
@@ -519,6 +822,18 @@ main {
 :root[data-motion="full"] { --play: running; }
 :root[data-motion="reduced"] { --play: paused; }
 
+.ring {
+  animation: spin 60s linear infinite;
+  animation-play-state: var(--play, paused);
+}
+
+.badge {
+  animation: float 6s ease-in-out infinite;
+  animation-play-state: var(--play, paused);
+}
+
+.badge-2 { animation-delay: -2s; }
+.badge-3 { animation-delay: -4s; }
 
 .pupil {
   transform-box: fill-box;
@@ -544,6 +859,16 @@ main {
   :root:not([data-motion="full"]) *::after {
     transition: none !important;
   }
+}
+
+@keyframes spin {
+  from { transform: scale(1.11) rotate(0deg); }
+  to { transform: scale(1.11) rotate(360deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
 }
 
 @keyframes blink {
@@ -738,14 +1063,14 @@ main {
 
 /* ── wąskie ekrany ─────────────────────────────────────── */
 
-/* Na telefonie i tablecie ptak zmniejsza się do znaczka nad tytułem —
+/* Na telefonie i tablecie tekst idzie pierwszy, a ptak zmniejsza się do znaczka obok nadtytułu —
    wybór narzędzia mieści się na pierwszym ekranie. display: contents rozkłada elementy .hero-text
    po siatce .hero, więc kolejność w HTML (tekst, potem ilustracja) zostaje bez zmian. */
 @media (max-width: 860px) {
   .hero {
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
-      ". art"
+      "eyebrow art"
       "title title"
       "lead lead"
       "cta cta";
@@ -757,6 +1082,11 @@ main {
     display: contents;
   }
 
+  .eyebrow {
+    grid-area: eyebrow;
+    align-self: center;
+    margin-bottom: 0;
+  }
 
   .hero h1 {
     grid-area: title;
@@ -779,12 +1109,13 @@ main {
     grid-area: art;
   }
 
-  /* bez plakietek: przy tej wielkości byłyby tylko drobnymi plamkami */
+  /* bez plakietek i obręczy: przy tej wielkości byłyby tylko drobnymi plamkami */
   .mascot {
     width: 5.5rem;
     margin: -0.4rem -0.5rem;
   }
 
+  .mascot .ring,
   .mascot .badge {
     display: none;
   }
@@ -793,6 +1124,10 @@ main {
     margin-bottom: 20px;
   }
 
+  .why-list {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
 
   .check-body {
     grid-template-columns: minmax(0, 1fr);
@@ -804,6 +1139,24 @@ main {
     padding: 18px 16px 14px;
   }
 
+  .tool {
+    padding: 22px;
+  }
+
+  .why-list,
+  .check,
+  .support {
+    padding: 22px;
+  }
+
+  .check {
+    padding-bottom: 10px;
+  }
+
+  .check-icon {
+    width: 36px;
+    height: 36px;
+  }
 }
 
 @media (max-width: 640px) {
@@ -1101,31 +1454,4 @@ main {
   .guide-body {
     font-size: 1rem;
   }
-}
-
-/* Tylko strona główna: poradniki współdzielą ten arkusz. */
-body:has(.hero) > :not(pizu-header):not(pizu-footer) { font-family: "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif; }
-main:has(.hero) { font-size: 1.0625rem; line-height: 1.6; }
-main:has(.hero) p { max-width: 65ch; }
-main:has(.hero) h2 { font-size: 2rem; font-weight: 750; }
-main:has(.hero) .button { border-radius: 10px; }
-main:has(.hero) .button:hover { transform: none; text-decoration: underline; }
-main:has(.hero) .guides .guide-list { grid-template-columns: minmax(0, 1fr); gap: 28px; }
-main:has(.hero) .guide-list li { padding: 0; border: 0; border-radius: 0; background: none; box-shadow: none; transform: none; }
-main:has(.hero) .guide-list a::after { content: none; }
-main:has(.hero) .guide-list a:focus-visible { outline: 3px solid var(--focus); }
-main:has(.hero) .guide-list li:has(a:focus-visible) { outline: none; }
-main:has(.hero) .guide-list a:hover,
-main:has(.hero) .guide-list a:focus-visible { text-decoration: underline; }
-.name-note { margin-block: 0 32px; color: var(--muted); }
-
-/* translate nie nadpisuje atrybutu transform używanego przez oko. */
-.bird { animation: bird-settle 600ms ease-out; animation-play-state: var(--play, paused); }
-@keyframes bird-settle { from { translate: 0 -7px; } to { translate: 0 0; } }
-:root[data-motion="reduced"] .bird { animation: none; }
-@media (prefers-reduced-motion: reduce) {
-  :root:not([data-motion="full"]) .bird { animation: none; }
-}
-@media (max-width: 860px) {
-  .tool { grid-template-columns: minmax(0, 1fr); }
 }
