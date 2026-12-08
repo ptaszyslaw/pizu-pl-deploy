@@ -1,9 +1,9 @@
 // Ustawienia wyglądu i dostępności — wczytywane przed pierwszym malowaniem (bez mignięcia
 // jasnego motywu). Zwykły, blokujący skrypt w <head>; panel z przełącznikami jest w start.js.
-// Te same opcje co w narzędziach Pizu: motyw, kontrast, wielkość tekstu, animacje.
+// Te same opcje co w narzędziach Pizu: motyw, kontrast, wielkość tekstu, animacje; krój pisma (domyślnie Atkinson Hyperlegible Next).
 (function () {
   var KEY = "pizu-settings";
-  var DEFAULTS = { theme: "auto", contrast: "normal", textScale: 100, motion: "system" };
+  var DEFAULTS = { theme: "auto", contrast: "normal", textScale: 100, motion: "system", font: "atkinson" };
 
   function load() {
     var s = {};
@@ -22,6 +22,7 @@
       contrast: s.contrast === "high" ? "high" : DEFAULTS.contrast,
       textScale: [115, 130, 150].indexOf(s.textScale) >= 0 ? s.textScale : DEFAULTS.textScale,
       motion: s.motion === "reduced" || s.motion === "full" ? s.motion : DEFAULTS.motion,
+      font: s.font === "system" || s.font === "opendyslexic" ? s.font : DEFAULTS.font,
     };
   }
 
@@ -46,6 +47,7 @@
     setAttr(root, "contrast", s.contrast === "high" ? "high" : null);
     setAttr(root, "text", s.textScale === 100 ? null : String(s.textScale));
     setAttr(root, "motion", s.motion === "system" ? null : s.motion);
+    setAttr(root, "font", s.font === "atkinson" ? null : s.font);
   }
 
   // Czy ruchome efekty mają działać: wybór użytkownika, a przy „Jak w systemie” — ustawienie systemu.

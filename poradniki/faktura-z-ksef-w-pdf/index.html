@@ -28,10 +28,11 @@
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <script src="/error-report.js?v=366d8d184c"></script>
   <!-- motyw, kontrast, tekst i animacje z panelu „Wygląd” — przed pierwszym malowaniem -->
-  <script src="/settings-init.js?v=dc174dd3ac"></script>
+  <script src="/settings-init.js?v=46fe42fbac"></script>
   <!-- wspólna belka i stopka wszystkich stron Pizu (źródło: shell/, kopiuje scripts/sync-shell.mjs) -->
   <link rel="stylesheet" href="/pizu-shell.css?v=c054189e08">
-  <link rel="stylesheet" href="/start.css?v=85e045e8c1">
+  <link rel="preload" href="/fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/start.css?v=4617f23aa2">
   <script src="/pizu-shell.js?v=418eee34c8" defer></script>
   <script src="/start.js?v=1de28d540a" defer></script>
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","headline":"Faktura z KSeF w PDF — jak otworzyć i wydrukować plik XML","description":"E-faktura z KSeF to plik XML, który trudno przeczytać. Zobacz, jak w przeglądarce zamienić go na czytelny PDF z kodem QR — bez wysyłania pliku.","datePublished":"2026-10-29","dateModified":"2026-10-29","inLanguage":"pl","url":"https://pizu.pl/poradniki/faktura-z-ksef-w-pdf/","mainEntityOfPage":"https://pizu.pl/poradniki/faktura-z-ksef-w-pdf/","image":"https://pizu.pl/og-image.png","author":{"@type":"Organization","name":"Pizu","url":"https://pizu.pl/"},"publisher":{"@type":"Organization","name":"Pizu","url":"https://pizu.pl/"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Pizu","item":"https://pizu.pl/"},{"@type":"ListItem","position":2,"name":"Poradniki","item":"https://pizu.pl/poradniki/"},{"@type":"ListItem","position":3,"name":"Faktura z KSeF w PDF — jak otworzyć i wydrukować plik XML","item":"https://pizu.pl/poradniki/faktura-z-ksef-w-pdf/"}]}]}</script>
@@ -241,6 +242,16 @@
           <label><input type="radio" name="textScale" value="115"><span>115%</span></label>
           <label><input type="radio" name="textScale" value="130"><span>130%</span></label>
           <label><input type="radio" name="textScale" value="150"><span>150%</span></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="setting" aria-describedby="setting-font-hint">
+        <legend>Krój pisma</legend>
+        <p class="setting-hint" id="setting-font-hint">Czytelny (domyślny) wyraźniej odróżnia podobne litery, np. I, l i&nbsp;1. Systemowy to zwykły krój Twojego urządzenia. Krój dla osób z&nbsp;dysleksją ma cięższy dół liter, żeby się nie obracały.</p>
+        <div class="choices">
+          <label><input type="radio" name="font" value="atkinson"><span class="font-sample-atkinson">Czytelny</span></label>
+          <label><input type="radio" name="font" value="system"><span class="font-sample-system">Systemowy</span></label>
+          <label><input type="radio" name="font" value="opendyslexic"><span class="font-sample-opendyslexic">Dla osób z&nbsp;dysleksją</span></label>
         </div>
       </fieldset>
 

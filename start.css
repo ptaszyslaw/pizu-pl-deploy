@@ -52,6 +52,58 @@
 }
 
 /* Wielkość tekstu: czcionki są w rem, więc rosną razem z ustawieniem, a przyciski razem z nimi. */
+/* Krój pisma: domyślnie Atkinson Hyperlegible Next, w panelu „Wygląd” do wyboru krój systemowy i OpenDyslexic
+   (data-font na <html>). Pliki leżą na pizu.pl; OpenDyslexic pobiera się tylko po wybraniu. Belka dziedziczy krój z <body>. */
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url(fonts/atkinson-hyperlegible-next-latin-ext-wght-normal.woff2) format("woff2-variations");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+
+@font-face {
+  font-family: "Atkinson Hyperlegible Next";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 200 800;
+  src: url(fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2) format("woff2-variations");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+/* OpenDyslexic (Abbie Gonzalez, OFL) z @fontsource/opendyslexic 5.3.1: jeden plik na wagę, z polskimi znakami.
+   Nazwa rodziny inna niż w systemie, żeby zawsze szedł plik z pizu.pl, a nie kopia zainstalowana u kogoś lokalnie. */
+@font-face {
+  font-family: "OpenDyslexic Pizu";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 400;
+  src: url(fonts/opendyslexic-latin-400-normal.woff2) format("woff2");
+}
+
+@font-face {
+  font-family: "OpenDyslexic Pizu";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 700;
+  src: url(fonts/opendyslexic-latin-700-normal.woff2) format("woff2");
+}
+
+.font-sample-atkinson {
+  font-family: "Atkinson Hyperlegible Next", "Segoe UI", system-ui, sans-serif;
+}
+
+:root[data-font="system"] body,
+.font-sample-system {
+  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+:root[data-font="opendyslexic"] body,
+.font-sample-opendyslexic {
+  font-family: "OpenDyslexic Pizu", "Segoe UI", system-ui, sans-serif;
+}
+
 :root[data-text="115"] { font-size: 115%; }
 :root[data-text="130"] { font-size: 130%; }
 :root[data-text="150"] { font-size: 150%; }
@@ -77,7 +129,7 @@ body {
   flex-direction: column;
   margin: 0;
   min-height: 100vh;
-  font-family: "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: "Atkinson Hyperlegible Next", "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
   font-size: 1rem;
   line-height: 1.55;
   color: var(--ink);
