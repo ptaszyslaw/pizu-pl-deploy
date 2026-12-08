@@ -412,9 +412,9 @@ main {
   letter-spacing: -0.015em;
 }
 
-/* Nazwa jak w logo narzędzi: „Pizu” w kolorze tekstu, nazwa narzędzia na czerwono (ZASADY-MARKI.md). */
+/* „Pizu” w kolorze tekstu, nazwa narzędzia w kolorze jego ikony (--pdf, --grafika, --audio; kontrast AA w każdym motywie). */
 .tool-name-product {
-  color: var(--brand-ink);
+  color: var(--tool);
 }
 
 .tool-desc {
